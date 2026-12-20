@@ -15,10 +15,10 @@ import dmd.identifier;
 import dmd.tokens;
 
 /**
- * Represents a list of predefined symbols the compiler knows about.
- *
- * All static fields in this struct represents a specific predefined symbol.
- */
+    Represents a list of predefined symbols the compiler knows about.
+
+    All static fields in this struct represents a specific predefined symbol.
+*/
 extern (C++) struct Id
 {
     static __gshared:
@@ -26,22 +26,22 @@ extern (C++) struct Id
     mixin(msgtable.generate(&identifier));
 
     /**
-     * Populates the identifier pool with all predefined symbols.
-     *
-     * An identifier that corresponds to each static field in this struct will
-     * be placed in the identifier pool.
-     */
+        Populates the identifier pool with all predefined symbols.
+
+        An identifier that corresponds to each static field in this struct will
+        be placed in the identifier pool.
+    */
     extern(C++) void initialize()
     {
         mixin(msgtable.generate(&initializer));
     }
 
     /**
-     * Deinitializes the global state of the compiler.
-     *
-     * This can be used to restore the state set by `initialize` to its original
-     * state.
-     */
+        Deinitializes the global state of the compiler.
+
+        This can be used to restore the state set by `initialize` to its original
+        state.
+    */
     extern (D) void deinitialize()
     {
         mixin(msgtable.generate(&deinitializer));
@@ -52,10 +52,10 @@ private:
 
 
 /**
- * Each element in this array will generate one static field in the `Id` struct
- * and a call to `Identifier.idPool` to populate the identifier pool in the
- * `Id.initialize` method.
- */
+    Each element in this array will generate one static field in the `Id` struct
+    and a call to `Identifier.idPool` to populate the identifier pool in the
+    `Id.initialize` method.
+*/
 immutable Msgtable[] msgtable =
 [
     { "IUnknown" },
@@ -615,12 +615,12 @@ immutable Msgtable[] msgtable =
 
 
 /**
- * Tuple of DMD source code identifier and symbol in the D executable.
- *
- * The first element of the tuple is the identifier to use in the DMD source
- * code and the second element, if present, is the name to use in the D
- * executable. If second element, `name`, is not present the identifier,
- * `ident`, will be used instead
+    Tuple of DMD source code identifier and symbol in the D executable.
+
+    The first element of the tuple is the identifier to use in the DMD source
+    code and the second element, if present, is the name to use in the D
+    executable. If second element, `name`, is not present the identifier,
+    `ident`, will be used instead
  */
 struct Msgtable
 {
@@ -631,10 +631,9 @@ struct Msgtable
     private string name_;
 
     /**
-     * Gets the name of the identifier.
-     * Returns: the name to use in the D executable, `name_` if non-empty,
-     *  otherwise `ident`
-     */
+        Gets the name of the identifier.
+        Returns: the name to use in the D executable, `name_` if non-empty, otherwise `ident`
+    */
     string name() @safe
     {
         return name_ ? name_ : ident;
@@ -642,13 +641,13 @@ struct Msgtable
 }
 
 /**
- * Iterates the given Msgtable array, passes each element to the given lambda
- * and accumulates a string from each return value of calling the lambda.
- * Appends a newline character after each call to the lambda.
- * Params:
- *   msgtable = The message table used as the source
- *   dg = The function used for generating each line of code.
- * Returns: The generated code, complete with line terminating characters.
+    Iterates the given Msgtable array, passes each element to the given lambda
+    and accumulates a string from each return value of calling the lambda.
+    Appends a newline character after each call to the lambda.
+    Params:
+        msgtable = The message table used as the source
+        dg = The function used for generating each line of code.
+    Returns: The generated code, complete with line terminating characters.
  */
 string generate(immutable(Msgtable)[] msgtable, string function(Msgtable) dg)
 {
@@ -666,29 +665,33 @@ string generate(immutable(Msgtable)[] msgtable, string function(Msgtable) dg)
 }
 
 /**
- * Used to generate the code for each identifier.
- * Params:
- *   m = The message table item
- * Returns: The generated identifier declaration.
+    Used to generate the code for each identifier.
+    Params:
+        m = The message table item
+    Returns: The generated identifier declaration.
  */
 string identifier(Msgtable m) @safe
 {
     return "Identifier " ~ m.ident ~ ";";
 }
 
-/// Used to generate the code for each initializer.
-/// Params:
-///   m = The message table item
-/// Returns: The initializer code generated for the the message table item
+/**
+    Used to generate the code for each initializer.
+    Params:
+        m = The message table item
+    Returns: The initializer code generated for the the message table item
+*/
 string initializer(Msgtable m) @safe
 {
     return m.ident ~ ` = Identifier.idPool("` ~ m.name ~ `");`;
 }
 
-/// Used to generate the code for each deinitializer.
-/// Params:
-///   m = The message table item
-/// Returns: The deinitializer code generated fot the message table item
+/**
+    Used to generate the code for each deinitializer.
+    Params:
+        m = The message table item
+    Returns: The deinitializer code generated fot the message table item
+*/
 string deinitializer(Msgtable m) @safe
 {
     return m.ident ~ " = Identifier.init;";

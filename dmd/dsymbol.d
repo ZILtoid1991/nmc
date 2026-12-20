@@ -55,15 +55,15 @@ version (IN_LLVM)
 }
 
 /**
- * Calls dg(Dsymbol* sym) for each Dsymbol.
- * If dg returns !=0, stops and returns that value else returns 0.
- * Params:
- *    symbols = Dsymbols
- *    dg = delegate to call for each Dsymbol
- * Returns:
- *    last value returned by dg()
- *
- * See_Also: $(REF each, dmd, root, array)
+    Calls dg(Dsymbol* sym) for each Dsymbol.
+    If dg returns !=0, stops and returns that value else returns 0.
+    Params:
+        symbols = Dsymbols
+        dg = delegate to call for each Dsymbol
+    Returns:
+        last value returned by dg()
+
+    See_Also: $(REF each, dmd, root, array)
  */
 int foreachDsymbol(Dsymbols* symbols, scope int delegate(Dsymbol) dg)
 {
@@ -84,13 +84,13 @@ int foreachDsymbol(Dsymbols* symbols, scope int delegate(Dsymbol) dg)
 }
 
 /**
- * Calls dg(Dsymbol* sym) for each Dsymbol.
- * Params:
- *    symbols = Dsymbols
- *    dg = delegate to call for each Dsymbol
- *
- * See_Also: $(REF each, dmd, root, array)
- */
+    Calls dg(Dsymbol* sym) for each Dsymbol.
+    Params:
+        symbols = Dsymbols
+        dg = delegate to call for each Dsymbol
+
+    See_Also: $(REF each, dmd, root, array)
+*/
 void foreachDsymbol(Dsymbols* symbols, scope void delegate(Dsymbol) dg)
 {
     assert(dg);
@@ -105,7 +105,12 @@ void foreachDsymbol(Dsymbols* symbols, scope void delegate(Dsymbol) dg)
         }
     }
 }
-
+/**
+    Adds a comment to the given symbol.
+    Params:
+        d = The symbol requiring the comment.
+        comment = The comment to be added to the symbol.
+*/
 private void addComment(Dsymbol d, const(char)* comment)
 {
     scope v = new AddCommentVisitor(comment);
@@ -162,8 +167,8 @@ extern (C++) private class AddCommentVisitor: Visitor
 }
 
 /**
- * Defines the visibility of a user defined symbol.
- */
+    Defines the visibility of a user defined symbol.
+*/
 struct Visibility
 {
     /// Defines visibility kind by keyword
@@ -190,17 +195,17 @@ struct Visibility
     extern (D):
 
     /**
-     * Checks if `this` is less or more visible than `other`
-     *
-     * Params:
-     *   other = Visibility to compare `this` to.
-     *
-     * Returns:
-     *   A value `< 0` if `this` is less visible than `other`,
-     *   a value `> 0` if `this` is more visible than `other`,
-     *   and `0` if they are at the same level.
-     *   Note that `package` visibility with different packages
-     *   will also return `0`.
+        Checks if `this` is less or more visible than `other`
+
+        Params:
+            other = Visibility to compare `this` to.
+
+        Returns:
+            A value `< 0` if `this` is less visible than `other`,
+            a value `> 0` if `this` is more visible than `other`,
+            and `0` if they are at the same level.
+            Note that `package` visibility with different packages
+            will also return `0`.
      */
     int opCmp(const Visibility other) const pure nothrow @nogc @safe
     {
@@ -216,7 +221,7 @@ struct Visibility
     }
 
     /**
-     * Checks if `this` is absolutely identical visibility attribute to `other`
+        Checks if `this` is absolutely identical visibility attribute to `other`
      */
     bool opEquals(ref const Visibility other) const @safe
     {
@@ -262,11 +267,11 @@ enum SearchOpt : SearchOptFlags
     ignoreVisibility        = 0x80, // also find private and package protected symbols
 }
 
-/***********************************************************
- * Struct/Class/Union field state.
- * Used for transitory information when setting field offsets, such
- * as bit fields.
- */
+/**
+    Struct/Class/Union field state.
+    Used for transitory information when setting field offsets, such
+    as bit fields.
+*/
 struct FieldState
 {
     uint offset;        /// byte offset for next field
@@ -371,8 +376,8 @@ enum DSYM : ubyte
 }
 
 /**
- *
- */
+    Defines a symbol in the D language.
+*/
 extern (C++) class Dsymbol : ASTNode
 {
     Identifier ident;
@@ -1119,17 +1124,17 @@ version (IN_LLVM)
     inout(CAsmDeclaration)             isCAsmDeclaration()             inout { return dsym == DSYM.cAsmDeclaration ? cast(inout(CAsmDeclaration)) cast(void*) this : null; }
 }
 
-/***********************************************************
- * Dsymbol that generates a scope
- */
+/**
+    Dsymbol that generates a scope
+*/
 extern (C++) class ScopeDsymbol : Dsymbol
 {
-    Dsymbols* members;          // all Dsymbol's in this scope
-    DsymbolTable symtab;        // members[] sorted into table
-    uint endlinnum;             // the linnumber of the statement after the scope (0 if unknown)
+    Dsymbols* members;          /// all Dsymbol's in this scope
+    DsymbolTable symtab;        /// members[] sorted into table
+    uint endlinnum;             /// the linnumber of the statement after the scope (0 if unknown)
     /// symbols whose members have been imported, i.e. imported modules and template mixins
     Dsymbols* importedScopes;
-    Visibility.Kind* visibilities; // array of Visibility.Kind, one for each import
+    Visibility.Kind* visibilities; /// array of Visibility.Kind, one for each import
 
 private:
 
@@ -1190,22 +1195,22 @@ public:
     }
 
 
-    /*****************************************
-     * Returns: the symbols whose members have been imported, i.e. imported modules
-     * and template mixins.
-     *
-     * See_Also: importScope
+    /**
+        Returns: the symbols whose members have been imported, i.e. imported modules
+        and template mixins.
+
+        See_Also: importScope
      */
     extern (D) final Dsymbols* getImportedScopes() nothrow @nogc @safe pure
     {
         return importedScopes;
     }
 
-    /*****************************************
-     * Returns: the array of visibilities associated with each imported scope. The
-     * length of the array matches the imported scopes array.
-     *
-     * See_Also: getImportedScopes
+    /**
+        Returns: the array of visibilities associated with each imported scope. The
+        length of the array matches the imported scopes array.
+
+        See_Also: getImportedScopes
      */
     extern (D) final Visibility.Kind[] getImportVisibilities() nothrow @nogc @safe pure
     {
@@ -1227,7 +1232,9 @@ public:
     {
         if (p.tag < accessiblePackages.length && accessiblePackages[p.tag] ||
             visibility.kind == Visibility.Kind.private_ && p.tag < privateAccessiblePackages.length && privateAccessiblePackages[p.tag])
+        {
             return true;
+        }
         foreach (i, ss; importedScopes ? (*importedScopes)[] : null)
         {
             // only search visible scopes && imported modules should ignore private imports
@@ -1288,25 +1295,25 @@ public:
         return "ScopeDsymbol";
     }
 
-    /********************************
-     * Insert Dsymbol in table.
-     * Params:
-     *   s = symbol to add
-     * Returns:
-     *   null if already in table, `s` if inserted
+    /**
+        Insert Dsymbol in table.
+        Params:
+            s = symbol to add
+        Returns:
+            null if already in table, `s` if inserted
      */
     Dsymbol symtabInsert(Dsymbol s) nothrow
     {
         return symtab.insert(s);
     }
 
-    /****************************************
-     * Look up identifier in symbol table.
-     * Params:
-     *  s = symbol
-     *  id = identifier to look up
-     * Returns:
-     *   Dsymbol if found, null if not
+    /**
+        Look up identifier in symbol table.
+        Params:
+            s = symbol
+            id = identifier to look up
+        Returns:
+            Dsymbol if found, null if not
      */
     Dsymbol symtabLookup(Dsymbol s, Identifier id) nothrow
     {
@@ -1319,9 +1326,9 @@ public:
     }
 }
 
-/***********************************************************
- * With statement scope
- */
+/**
+    With statement scope
+*/
 extern (C++) final class WithScopeSymbol : ScopeDsymbol
 {
     WithStatement withstate;
@@ -1338,13 +1345,13 @@ extern (C++) final class WithScopeSymbol : ScopeDsymbol
     }
 }
 
-/***********************************************************
- * Array Index/Slice scope
- */
+/**
+    Array Index/Slice scope
+*/
 extern (C++) final class ArrayScopeSymbol : ScopeDsymbol
 {
-    // either a SliceExp, an IndexExp, an ArrayExp, a TypeTuple or a TupleDeclaration.
-    // Discriminated using DYNCAST and, for expressions, also EXP
+    /// either a SliceExp, an IndexExp, an ArrayExp, a TypeTuple or a TupleDeclaration.
+    /// Discriminated using DYNCAST and, for expressions, also EXP
     RootObject arrayContent;
 
     extern (D) this(Scope* sc, Expression exp) nothrow @safe
@@ -1374,12 +1381,12 @@ extern (C++) final class ArrayScopeSymbol : ScopeDsymbol
     }
 }
 
-/***********************************************************
- * Overload Sets
- */
+/**
+    Overload Sets
+*/
 extern (C++) final class OverloadSet : Dsymbol
 {
-    Dsymbols a;     // array of Dsymbols
+    Dsymbols a;     /// array of Dsymbols
 
     extern (D) this(Identifier ident, OverloadSet os = null) nothrow
     {
@@ -1406,12 +1413,12 @@ extern (C++) final class OverloadSet : Dsymbol
     }
 }
 
-/***********************************************************
- * Forwarding ScopeDsymbol.  Used by ForwardingAttribDeclaration and
- * ForwardingScopeDeclaration to forward symbol insertions to another
- * scope.  See `dmd.attrib.ForwardingAttribDeclaration` for more
- * details.
- */
+/**
+    Forwarding ScopeDsymbol.  Used by ForwardingAttribDeclaration and
+    ForwardingScopeDeclaration to forward symbol insertions to another
+    scope.  See `dmd.attrib.ForwardingAttribDeclaration` for more
+    details.
+*/
 extern (C++) final class ForwardingScopeDsymbol : ScopeDsymbol
 {
     extern (D) this() nothrow @safe
@@ -1446,12 +1453,16 @@ extern (C++) final class ForwardingScopeDsymbol : ScopeDsymbol
         return forward.symtabInsert(s);
     }
 
-    /************************
-     * This override handles the following two cases:
-     *     static foreach (i, i; [0]) { ... }
-     * and
-     *     static foreach (i; [0]) { enum i = 2; }
-     */
+    /**
+        This override handles the following two cases:
+            `static foreach (i, i; [0]) { ... }`
+        and
+            `static foreach (i; [0]) { enum i = 2; }`
+        Params:
+            s = The symbol to be checked.
+            id = The identifier to be looked up.
+        Returns: Dsymbol if found, null if not.
+    */
     override Dsymbol symtabLookup(Dsymbol s, Identifier id) nothrow
     {
         // correctly diagnose clashing foreach loop variables.
@@ -1489,10 +1500,10 @@ extern (C++) final class ForwardingScopeDsymbol : ScopeDsymbol
 }
 
 /**
- * Class that holds an expression in a Dsymbol wrapper.
- * This is not an AST node, but a class used to pass
- * an expression as a function parameter of type Dsymbol.
- */
+    Class that holds an expression in a Dsymbol wrapper.
+    This is not an AST node, but a class used to pass
+    an expression as a function parameter of type Dsymbol.
+*/
 extern (C++) final class ExpressionDsymbol : Dsymbol
 {
     Expression exp;
@@ -1503,12 +1514,12 @@ extern (C++) final class ExpressionDsymbol : Dsymbol
     }
 }
 
-/**********************************************
- * Encapsulate assigning to an alias:
- *      `identifier = type;`
- *      `identifier = symbol;`
- * where `identifier` is an AliasDeclaration in scope.
- */
+/**
+    Encapsulate assigning to an alias:
+        `identifier = type;`
+        `identifier = symbol;`
+    where `identifier` is an AliasDeclaration in scope.
+*/
 extern (C++) final class AliasAssign : Dsymbol
 {
     Identifier ident; /// Dsymbol's ident will be null, as this class is anonymous
@@ -1544,21 +1555,20 @@ extern (C++) final class AliasAssign : Dsymbol
     }
 }
 
-/***********************************************************
- * Table of Dsymbol's
- */
+/**
+    Table of Dsymbol's
+*/
 extern (C++) final class DsymbolTable : RootObject
 {
     AssocArray!(Identifier, Dsymbol) tab;
 
   nothrow:
 
-   /***************************
-    * Look up Identifier in symbol table
-    * Params:
-    *   ident = identifer to look up
-    * Returns:
-    *   Dsymbol if found, null if not
+    /**
+        Look up Identifier in symbol table
+        Params:
+            ident = identifer to look up
+        Returns: Dsymbol if found, null if not
     */
     Dsymbol lookup(const Identifier ident)
     {
@@ -1566,37 +1576,37 @@ extern (C++) final class DsymbolTable : RootObject
         return tab[ident];
     }
 
-    /**********
-     * Replace existing symbol in symbol table with `s`.
-     * If it's not there, add it.
-     * Params:
-     *   s = replacement symbol with same identifier
-     */
+    /**
+        Replace existing symbol in symbol table with `s`.
+        If it's not there, add it.
+        Params:
+            s = replacement symbol with same identifier
+    */
     void update(Dsymbol s)
     {
         *tab.getLvalue(s.ident) = s;
     }
 
-    /**************************
-     * Insert Dsymbol in table.
-     * Params:
-     *   s = symbol to add
-     * Returns:
-     *   null if already in table, `s` if inserted
-     */
+    /**
+        Insert Dsymbol in table.
+        Params:
+            s = symbol to add
+        Returns:
+            null if already in table, `s` if inserted
+    */
     Dsymbol insert(Dsymbol s)
     {
         return insert(s.ident, s);
     }
 
-    /**************************
-     * Insert Dsymbol in table.
-     * Params:
-     *   ident = identifier to serve as index
-     *   s = symbol to add
-     * Returns:
-     *   null if already in table, `s` if inserted
-     */
+    /**
+        Insert Dsymbol in table.
+        Params:
+            ident = identifier to serve as index
+            s = symbol to add
+        Returns:
+            null if already in table, `s` if inserted
+    */
     Dsymbol insert(const Identifier ident, Dsymbol s)
     {
         //printf("DsymbolTable.insert(this = %p, '%s')\n", this, s.ident.toChars());
@@ -1607,10 +1617,10 @@ extern (C++) final class DsymbolTable : RootObject
         return s;
     }
 
-    /*****************
-     * Returns:
-     *  number of symbols in symbol table
-     */
+    /**
+        Gets the length of the symbol table
+        Returns: number of symbols in symbol table
+    */
     size_t length() const pure
     {
         return tab.length;
@@ -1618,8 +1628,8 @@ extern (C++) final class DsymbolTable : RootObject
 }
 
 /**
- * ImportC global `asm` definition.
- */
+    ImportC global `asm` definition.
+*/
 extern (C++) final class CAsmDeclaration : Dsymbol
 {
     Expression code;
