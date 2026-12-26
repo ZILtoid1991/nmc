@@ -3191,15 +3191,15 @@ void checkOverriddenDtor(FuncDeclaration f, Scope* sc, Loc loc,
     }
 }
 
-/********************************************
- * Print the reason why `fd` was inferred `@system` as a supplemental error
- * Params:
- *   fd = function to check
- *   maxDepth = up to how many functions deep to report errors
- *   deprecation = print deprecations instead of errors
- *   stc = storage class of attribute to check
- *   eSink = where the error messages go
- */
+/**
+    Print the reason why `fd` was inferred `@system` as a supplemental error
+    Params:
+        fd = function to check
+        maxDepth = up to how many functions deep to report errors
+        deprecation = print deprecations instead of errors
+        stc = storage class of attribute to check
+        eSink = where the error messages go
+*/
 public void errorSupplementalInferredAttr(FuncDeclaration fd, int maxDepth, bool deprecation, STC stc, ErrorSink eSink)
 {
     auto errorFunc = deprecation ? &eSink.deprecationSupplemental : &eSink.errorSupplemental;
@@ -3233,12 +3233,7 @@ public void errorSupplementalInferredAttr(FuncDeclaration fd, int maxDepth, bool
     if (s.action.length > 0)
     {
         errorFunc(s.loc, "and %.*s makes it fail to infer `%.*s`", s.action.fTuple.expand, attr.fTuple.expand);
-        // For scope violations, also print why the target parameter is not scope
-        if (s.scopeVar)
-        {
-            import dmd.escape : printScopeReason;
-            printScopeReason(errorFunc, s.scopeVar, 10, false);
-        }
+
     }
     else if (s.fd)
     {
@@ -3252,11 +3247,15 @@ public void errorSupplementalInferredAttr(FuncDeclaration fd, int maxDepth, bool
         assert(0);
 }
 
-/*******************************************
- * Accessing variable v.
- * Check for purity and safety violations.
- * Returns true if error occurs.
- */
+/**
+    Accessing variable v.
+    Check for purity and safety violations.
+    Params:
+        v = the variable to be accessed.
+        loc = location of the variable.
+        sc = the scope accessing the variable.
+    Returns: true if error occurs.
+*/
 private bool checkPurity(VarDeclaration v, Loc loc, Scope* sc)
 {
     //printf("v = %s %s\n", v.type.toChars(), v.toChars());

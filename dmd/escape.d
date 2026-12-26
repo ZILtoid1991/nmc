@@ -293,7 +293,7 @@ bool checkAssocArrayLiteralEscape(ref Scope sc, AssocArrayLiteralExp ae, bool ga
  *    recursionLimit = recursion limit for printing the reason
  *    positive = true for telling why v is scope, false for telling why v is not scope
  */
-public
+private
 void printScopeReason(E)(E printFunc, VarDeclaration v, int recursionLimit, bool positive)
 {
     recursionLimit--;
@@ -375,8 +375,8 @@ bool checkParamArgumentEscape(ref Scope sc, FuncDeclaration fdc, Identifier parI
             (desc ~ " `%s` assigned to non-scope anonymous parameter");
 
         if (isThis ?
-            sc.setUnsafeDIP1000(gag, arg.loc, vPar, msg, arg, fdc.toParent2(), fdc) :
-            sc.setUnsafeDIP1000(gag, arg.loc, vPar, msg, v, parId ? parId : fdc, fdc))
+            sc.setUnsafeDIP1000(gag, arg.loc, msg, arg, fdc.toParent2(), fdc) :
+            sc.setUnsafeDIP1000(gag, arg.loc, msg, v, parId ? parId : fdc, fdc))
         {
             result = true;
             printScopeReason(previewSupplementalFunc(sc.isDeprecated(), sc.useDIP1000), vPar, 10, false);
@@ -2175,15 +2175,15 @@ private enum EnclosedBy
     longerScope, // `va` is another scope variable declared earlier than `v`
 }
 
-/**********************************
- * Determine if `va` has a lifetime that lasts past
- * the destruction of `v`
- * Params:
- *     va = variable assigned to
- *     v = variable being assigned
- * Returns:
- *     The way `va` encloses `v` (if any)
- */
+/**
+    Determine if `va` has a lifetime that lasts past
+    the destruction of `v`
+    Params:
+        va = variable assigned to
+        v = variable being assigned
+    Returns:
+        The way `va` encloses `v` (if any)
+*/
 private EnclosedBy enclosesLifetimeOf(VarDeclaration va, VarDeclaration v)
 {
     if (!va)
@@ -2214,28 +2214,20 @@ bool setUnsafeDIP1000(ref Scope sc, bool gag, Loc loc, const(char)* msg,
     return setUnsafePreview(&sc, sc.useDIP1000, gag, loc, msg, args);
 }
 
-/// Overload for scope violations that also stores the variable whose scope status caused the issue
-private
-bool setUnsafeDIP1000(ref Scope sc, bool gag, Loc loc, VarDeclaration scopeVar,
-    const(char)* msg, RootObject[] args...)
-{
-    return setUnsafePreview(&sc, sc.useDIP1000, gag, loc, scopeVar, msg, args);
-}
+/**
+    Check that taking the address of `v` is `@safe`
 
-/***************************************
- * Check that taking the address of `v` is `@safe`
- *
- * It's not possible to take the address of a scope variable, because `scope` only applies
- * to the top level indirection.
- *
- * Params:
- *     v = variable that a reference is created
- *     e = expression that takes the referene
- *     sc = used to obtain function / deprecated status
- *     gag = don't print errors
- * Returns:
- *     true if taking the address of `v` is problematic because of the lack of transitive `scope`
- */
+    It's not possible to take the address of a scope variable, because `scope` only applies
+    to the top level indirection.
+
+    Params:
+        v = variable that a reference is created
+        e = expression that takes the referene
+        sc = used to obtain function / deprecated status
+        gag = don't print errors
+    Returns:
+        true if taking the address of `v` is problematic because of the lack of transitive `scope`
+*/
 private bool checkScopeVarAddr(VarDeclaration v, Expression e, ref Scope sc, bool gag)
 {
     if (!v.isScope())
@@ -2259,13 +2251,13 @@ private bool checkScopeVarAddr(VarDeclaration v, Expression e, ref Scope sc, boo
         "taking address of `scope` variable `%s` with pointers", v);
 }
 
-/****************************
- * Determine if `v` is a typesafe variadic array, which is implicitly `scope`
- * Params:
- *      v = variable to check
- * Returns:
- *      true if `v` is a variadic parameter
- */
+/**
+    Determine if `v` is a typesafe variadic array, which is implicitly `scope`
+    Params:
+        v = variable to check
+    Returns:
+        true if `v` is a variadic parameter
+*/
 private bool isTypesafeVariadicArray(VarDeclaration v)
 {
     if (v.storage_class & STC.variadic)

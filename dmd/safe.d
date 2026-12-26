@@ -357,32 +357,28 @@ bool isTrusted(FuncDeclaration fd)
     return fd.type.toTypeFunction().trust == TRUST.trusted;
 }
 
-/*****************************************************
- * Report safety violation for function `fd`, or squirrel away
- * error message in fd.safetyViolation if needed later.
- * Call when `fd` was just inferred to be @system OR
- * `fd` was @safe and an tried something unsafe.
- * Params:
- *   fd    = function we are gonna rat on
- *   gag   = suppress error message (used in escape.d)
- *   loc   = location of error
- *   scopeVar = if not null, is the variable whose scope status caused the violation
- *   format = printf-style format string
- *   args  = arguments for %s format specifier
+/**
+    Report safety violation for function `fd`, or squirrel away
+    error message in fd.safetyViolation if needed later.
+    Call when `fd` was just inferred to be @system OR
+    `fd` was @safe and an tried something unsafe.
+    Params:
+        fd    = function we are gonna rat on
+        gag   = suppress error message (used in escape.d)
+        loc   = location of error
+        format = printf-style format string
+        args  = arguments for %s format specifier
  */
 private
 void reportSafeError(FuncDeclaration fd, bool gag, Loc loc,
-    VarDeclaration scopeVar, const(char)* format, RootObject[] args...)
+    const(char)* format, RootObject[] args...)
 {
     ErrorSink eSink = global.errorSink;
     if (fd.type.toTypeFunction().trust == TRUST.system) // function was just inferred to be @system
     {
         if (format)
         {
-            if (scopeVar)
-                fd.safetyViolation = new AttributeViolation(loc, format, scopeVar, args);
-            else
-                fd.safetyViolation = new AttributeViolation(loc, format, args);
+            fd.safetyViolation = new AttributeViolation(loc, format, args);
         }
         else if (args.length > 0)
         {
@@ -518,7 +514,7 @@ bool setUnsafe(Scope* sc, bool gag, Loc loc, VarDeclaration scopeVar,
     {
         if (format || args.length > 0)
         {
-            reportSafeError(sc.func, gag, loc, scopeVar, format, args);
+            reportSafeError(sc.func, gag, loc, format, args);   // TODO: There was a very janky scope violation
         }
         return sc.func.isSafe(); // it is only an error if in an @safe function
     }

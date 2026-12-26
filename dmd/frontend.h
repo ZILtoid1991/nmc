@@ -3707,8 +3707,7 @@ struct AttributeViolation final
     AttributeViolation() :
         loc(),
         fd(),
-        action(),
-        scopeVar()
+        action()
     {
     }
 };
