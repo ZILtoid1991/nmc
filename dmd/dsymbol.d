@@ -642,7 +642,8 @@ version (IN_LLVM)
     /// ditto
     final inout(Dsymbol) toParent2() inout @safe
     {
-        if (!parent || !parent.isTemplateInstance && !parent.isForwardingAttribDeclaration() && !parent.isForwardingScopeDsymbol())
+        if (!parent || (!parent.isTemplateInstance && !parent.isForwardingAttribDeclaration() &&
+                !parent.isForwardingScopeDsymbol()))
             return parent;
         return parent.toParent2;
     }
@@ -948,15 +949,33 @@ version (IN_LLVM)
 
   pure nothrow @trusted @nogc final:
 
-    inout(Package)                     isPackage()                     inout { return (dsym == DSYM.package_ || dsym == DSYM.module_) ? cast(inout(Package)) cast(void*) this : null; }
-    inout(Module)                      isModule()                      inout { return dsym == DSYM.module_ ? cast(inout(Module)) cast(void*) this : null; }
-    inout(EnumMember)                  isEnumMember()                  inout { return dsym == DSYM.enumMember ? cast(inout(EnumMember)) cast(void*) this : null; }
-    inout(TemplateDeclaration)         isTemplateDeclaration()         inout { return dsym == DSYM.templateDeclaration ? cast(inout(TemplateDeclaration)) cast(void*) this : null; }
-    inout(TemplateInstance)            isTemplateInstance()            inout { return (dsym == DSYM.templateInstance || dsym == DSYM.templateMixin) ? cast(inout(TemplateInstance)) cast(void*) this : null; }
-    inout(TemplateMixin)               isTemplateMixin()               inout { return dsym == DSYM.templateMixin ? cast(inout(TemplateMixin)) cast(void*) this : null; }
-    inout(ForwardingAttribDeclaration) isForwardingAttribDeclaration() inout { return dsym == DSYM.forwardingAttribDeclaration ? cast(inout(ForwardingAttribDeclaration)) cast(void*) this : null; }
-    inout(Nspace)                      isNspace()                      inout { return dsym == DSYM.nspace ? cast(inout(Nspace)) cast(void*) this : null; }
-    inout(Declaration)                 isDeclaration()                 inout {
+    inout(Package) isPackage() inout {
+        return (dsym == DSYM.package_ || dsym == DSYM.module_) ? cast(inout(Package)) cast(void*) this : null;
+    }
+    inout(Module) isModule() inout {
+        return dsym == DSYM.module_ ? cast(inout(Module)) cast(void*) this : null;
+    }
+    inout(EnumMember) isEnumMember() inout {
+        return dsym == DSYM.enumMember ? cast(inout(EnumMember)) cast(void*) this : null;
+    }
+    inout(TemplateDeclaration) isTemplateDeclaration() inout {
+        return dsym == DSYM.templateDeclaration ? cast(inout(TemplateDeclaration)) cast(void*) this : null;
+    }
+    inout(TemplateInstance) isTemplateInstance() inout {
+        return (dsym == DSYM.templateInstance || dsym == DSYM.templateMixin) ?
+                cast(inout(TemplateInstance)) cast(void*) this : null;
+    }
+    inout(TemplateMixin) isTemplateMixin() inout {
+        return dsym == DSYM.templateMixin ? cast(inout(TemplateMixin)) cast(void*) this : null;
+    }
+    inout(ForwardingAttribDeclaration) isForwardingAttribDeclaration() inout {
+        return dsym == DSYM.forwardingAttribDeclaration ?
+                cast(inout(ForwardingAttribDeclaration)) cast(void*) this : null;
+    }
+    inout(Nspace) isNspace() inout {
+        return dsym == DSYM.nspace ? cast(inout(Nspace)) cast(void*) this : null;
+    }
+    inout(Declaration) isDeclaration() inout {
         switch (dsym)
         {
         case DSYM.tupleDeclaration:
@@ -986,15 +1005,31 @@ version (IN_LLVM)
             return null;
         }
     }
-    inout(StorageClassDeclaration)     isStorageClassDeclaration()     inout { return dsym == DSYM.storageClassDeclaration ? cast(inout(StorageClassDeclaration)) cast(void*) this : null; }
-    inout(ExpressionDsymbol)           isExpressionDsymbol()           inout { return dsym == DSYM.expressionDsymbol ? cast(inout(ExpressionDsymbol)) cast(void*) this : null; }
-    inout(AliasAssign)                 isAliasAssign()                 inout { return dsym == DSYM.aliasAssign ? cast(inout(AliasAssign)) cast(void*) this : null; }
-    inout(ThisDeclaration)             isThisDeclaration()             inout { return dsym == DSYM.thisDeclaration ? cast(inout(ThisDeclaration)) cast(void*) this : null; }
-    inout(BitFieldDeclaration)         isBitFieldDeclaration()         inout { return dsym == DSYM.bitFieldDeclaration ? cast(inout(BitFieldDeclaration)) cast(void*) this : null; }
-    inout(TypeInfoDeclaration)         isTypeInfoDeclaration()         inout { return dsym == DSYM.typeInfoDeclaration ? cast(inout(TypeInfoDeclaration)) cast(void*) this : null; }
-    inout(TupleDeclaration)            isTupleDeclaration()            inout { return dsym == DSYM.tupleDeclaration ? cast(inout(TupleDeclaration)) cast(void*) this : null; }
-    inout(AliasDeclaration)            isAliasDeclaration()            inout { return dsym == DSYM.aliasDeclaration ? cast(inout(AliasDeclaration)) cast(void*) this : null; }
-    inout(AggregateDeclaration)        isAggregateDeclaration()        inout {
+    inout(StorageClassDeclaration) isStorageClassDeclaration() inout {
+        return dsym == DSYM.storageClassDeclaration ? cast(inout(StorageClassDeclaration)) cast(void*) this : null;
+    }
+    inout(ExpressionDsymbol) isExpressionDsymbol() inout {
+        return dsym == DSYM.expressionDsymbol ? cast(inout(ExpressionDsymbol)) cast(void*) this : null;
+    }
+    inout(AliasAssign) isAliasAssign() inout {
+        return dsym == DSYM.aliasAssign ? cast(inout(AliasAssign)) cast(void*) this : null;
+    }
+    inout(ThisDeclaration) isThisDeclaration() inout {
+        return dsym == DSYM.thisDeclaration ? cast(inout(ThisDeclaration)) cast(void*) this : null;
+    }
+    inout(BitFieldDeclaration) isBitFieldDeclaration() inout {
+        return dsym == DSYM.bitFieldDeclaration ? cast(inout(BitFieldDeclaration)) cast(void*) this : null;
+    }
+    inout(TypeInfoDeclaration) isTypeInfoDeclaration() inout {
+        return dsym == DSYM.typeInfoDeclaration ? cast(inout(TypeInfoDeclaration)) cast(void*) this : null;
+    }
+    inout(TupleDeclaration) isTupleDeclaration() inout {
+        return dsym == DSYM.tupleDeclaration ? cast(inout(TupleDeclaration)) cast(void*) this : null;
+    }
+    inout(AliasDeclaration) isAliasDeclaration() inout {
+        return dsym == DSYM.aliasDeclaration ? cast(inout(AliasDeclaration)) cast(void*) this : null;
+    }
+    inout(AggregateDeclaration) isAggregateDeclaration() inout {
         switch (dsym)
         {
         case DSYM.aggregateDeclaration:
@@ -1007,7 +1042,7 @@ version (IN_LLVM)
             return null;
         }
     }
-    inout(FuncDeclaration)             isFuncDeclaration()             inout {
+    inout(FuncDeclaration) isFuncDeclaration() inout {
         switch (dsym)
         {
         case DSYM.funcDeclaration:
@@ -1028,20 +1063,50 @@ version (IN_LLVM)
             return null;
         }
     }
-    inout(FuncAliasDeclaration)        isFuncAliasDeclaration()        inout { return dsym == DSYM.funcAliasDeclaration ? cast(inout(FuncAliasDeclaration)) cast(void*) this : null; }
-    inout(OverDeclaration)             isOverDeclaration()             inout { return dsym == DSYM.overDeclaration ? cast(inout(OverDeclaration)) cast(void*) this : null; }
-    inout(FuncLiteralDeclaration)      isFuncLiteralDeclaration()      inout { return dsym == DSYM.funcLiteralDeclaration ? cast(inout(FuncLiteralDeclaration)) cast(void*) this : null; }
-    inout(CtorDeclaration)             isCtorDeclaration()             inout { return dsym == DSYM.ctorDeclaration ? cast(inout(CtorDeclaration)) cast(void*) this : null; }
-    inout(PostBlitDeclaration)         isPostBlitDeclaration()         inout { return dsym == DSYM.postBlitDeclaration ? cast(inout(PostBlitDeclaration)) cast(void*) this : null; }
-    inout(DtorDeclaration)             isDtorDeclaration()             inout { return dsym == DSYM.dtorDeclaration ? cast(inout(DtorDeclaration)) cast(void*) this : null; }
-    inout(StaticCtorDeclaration)       isStaticCtorDeclaration()       inout { return (dsym == DSYM.staticCtorDeclaration || dsym == DSYM.sharedStaticCtorDeclaration) ? cast(inout(StaticCtorDeclaration)) cast(void*) this : null; }
-    inout(StaticDtorDeclaration)       isStaticDtorDeclaration()       inout { return (dsym == DSYM.staticDtorDeclaration || dsym == DSYM.sharedStaticDtorDeclaration) ? cast(inout(StaticDtorDeclaration)) cast(void*) this : null; }
-    inout(SharedStaticCtorDeclaration) isSharedStaticCtorDeclaration() inout { return dsym == DSYM.sharedStaticCtorDeclaration ? cast(inout(SharedStaticCtorDeclaration)) cast(void*) this : null; }
-    inout(SharedStaticDtorDeclaration) isSharedStaticDtorDeclaration() inout { return dsym == DSYM.sharedStaticDtorDeclaration ? cast(inout(SharedStaticDtorDeclaration)) cast(void*) this : null; }
-    inout(InvariantDeclaration)        isInvariantDeclaration()        inout { return dsym == DSYM.invariantDeclaration ? cast(inout(InvariantDeclaration)) cast(void*) this : null; }
-    inout(UnitTestDeclaration)         isUnitTestDeclaration()         inout { return dsym == DSYM.unitTestDeclaration ? cast(inout(UnitTestDeclaration)) cast(void*) this : null; }
-    inout(NewDeclaration)              isNewDeclaration()              inout { return dsym == DSYM.newDeclaration ? cast(inout(NewDeclaration)) cast(void*) this : null; }
-    inout(VarDeclaration)              isVarDeclaration()              inout {
+    inout(FuncAliasDeclaration) isFuncAliasDeclaration() inout {
+        return dsym == DSYM.funcAliasDeclaration ? cast(inout(FuncAliasDeclaration)) cast(void*) this : null;
+    }
+    inout(OverDeclaration) isOverDeclaration() inout {
+        return dsym == DSYM.overDeclaration ? cast(inout(OverDeclaration)) cast(void*) this : null;
+    }
+    inout(FuncLiteralDeclaration) isFuncLiteralDeclaration() inout {
+        return dsym == DSYM.funcLiteralDeclaration ? cast(inout(FuncLiteralDeclaration)) cast(void*) this : null;
+    }
+    inout(CtorDeclaration) isCtorDeclaration() inout {
+        return dsym == DSYM.ctorDeclaration ? cast(inout(CtorDeclaration)) cast(void*) this : null;
+    }
+    inout(PostBlitDeclaration) isPostBlitDeclaration() inout {
+        return dsym == DSYM.postBlitDeclaration ? cast(inout(PostBlitDeclaration)) cast(void*) this : null;
+    }
+    inout(DtorDeclaration) isDtorDeclaration() inout {
+        return dsym == DSYM.dtorDeclaration ? cast(inout(DtorDeclaration)) cast(void*) this : null;
+    }
+    inout(StaticCtorDeclaration) isStaticCtorDeclaration() inout {
+        return (dsym == DSYM.staticCtorDeclaration || dsym == DSYM.sharedStaticCtorDeclaration) ?
+                cast(inout(StaticCtorDeclaration)) cast(void*) this : null;
+    }
+    inout(StaticDtorDeclaration) isStaticDtorDeclaration() inout {
+        return (dsym == DSYM.staticDtorDeclaration || dsym == DSYM.sharedStaticDtorDeclaration) ?
+                cast(inout(StaticDtorDeclaration)) cast(void*) this : null;
+    }
+    inout(SharedStaticCtorDeclaration) isSharedStaticCtorDeclaration() inout {
+        return dsym == DSYM.sharedStaticCtorDeclaration ?
+                cast(inout(SharedStaticCtorDeclaration)) cast(void*) this : null;
+    }
+    inout(SharedStaticDtorDeclaration) isSharedStaticDtorDeclaration() inout {
+        return dsym == DSYM.sharedStaticDtorDeclaration ?
+                cast(inout(SharedStaticDtorDeclaration)) cast(void*) this : null;
+    }
+    inout(InvariantDeclaration) isInvariantDeclaration() inout {
+        return dsym == DSYM.invariantDeclaration ? cast(inout(InvariantDeclaration)) cast(void*) this : null;
+    }
+    inout(UnitTestDeclaration) isUnitTestDeclaration() inout {
+        return dsym == DSYM.unitTestDeclaration ? cast(inout(UnitTestDeclaration)) cast(void*) this : null;
+    }
+    inout(NewDeclaration) isNewDeclaration() inout {
+        return dsym == DSYM.newDeclaration ? cast(inout(NewDeclaration)) cast(void*) this : null;
+    }
+    inout(VarDeclaration) isVarDeclaration() inout {
         switch (dsym)
         {
         case DSYM.varDeclaration:
@@ -1054,13 +1119,27 @@ version (IN_LLVM)
             return null;
         }
     }
-    inout(VersionSymbol)               isVersionSymbol()               inout { return dsym == DSYM.versionSymbol ? cast(inout(VersionSymbol)) cast(void*) this : null; }
-    inout(DebugSymbol)                 isDebugSymbol()                 inout { return dsym == DSYM.debugSymbol ? cast(inout(DebugSymbol)) cast(void*) this : null; }
-    inout(ClassDeclaration)            isClassDeclaration()            inout { return (dsym == DSYM.classDeclaration || dsym == DSYM.interfaceDeclaration) ? cast(inout(ClassDeclaration)) cast(void*) this : null; }
-    inout(StructDeclaration)           isStructDeclaration()           inout { return (dsym == DSYM.structDeclaration || dsym == DSYM.unionDeclaration) ? cast(inout(StructDeclaration)) cast(void*) this : null; }
-    inout(UnionDeclaration)            isUnionDeclaration()            inout { return dsym == DSYM.unionDeclaration ? cast(inout(UnionDeclaration)) cast(void*) this : null; }
-    inout(InterfaceDeclaration)        isInterfaceDeclaration()        inout { return dsym == DSYM.interfaceDeclaration ? cast(inout(InterfaceDeclaration)) cast(void*) this : null; }
-    inout(ScopeDsymbol)                isScopeDsymbol()                inout {
+    inout(VersionSymbol) isVersionSymbol() inout {
+        return dsym == DSYM.versionSymbol ? cast(inout(VersionSymbol)) cast(void*) this : null;
+    }
+    inout(DebugSymbol) isDebugSymbol() inout {
+        return dsym == DSYM.debugSymbol ? cast(inout(DebugSymbol)) cast(void*) this : null;
+    }
+    inout(ClassDeclaration) isClassDeclaration() inout {
+        return (dsym == DSYM.classDeclaration || dsym == DSYM.interfaceDeclaration) ?
+                cast(inout(ClassDeclaration)) cast(void*) this : null;
+    }
+    inout(StructDeclaration) isStructDeclaration() inout {
+        return (dsym == DSYM.structDeclaration || dsym == DSYM.unionDeclaration) ?
+                cast(inout(StructDeclaration)) cast(void*) this : null;
+    }
+    inout(UnionDeclaration) isUnionDeclaration() inout {
+        return dsym == DSYM.unionDeclaration ? cast(inout(UnionDeclaration)) cast(void*) this : null;
+    }
+    inout(InterfaceDeclaration) isInterfaceDeclaration() inout {
+        return dsym == DSYM.interfaceDeclaration ? cast(inout(InterfaceDeclaration)) cast(void*) this : null;
+    }
+    inout(ScopeDsymbol) isScopeDsymbol() inout {
         switch (dsym)
         {
         case DSYM.enumDeclaration:
@@ -1084,13 +1163,25 @@ version (IN_LLVM)
             return null;
         }
     }
-    inout(ForwardingScopeDsymbol)      isForwardingScopeDsymbol()      inout { return dsym == DSYM.forwardingScopeDsymbol ? cast(inout(ForwardingScopeDsymbol)) cast(void*) this : null; }
-    inout(WithScopeSymbol)             isWithScopeSymbol()             inout { return dsym == DSYM.withScopeSymbol ? cast(inout(WithScopeSymbol)) cast(void*) this : null; }
-    inout(ArrayScopeSymbol)            isArrayScopeSymbol()            inout { return dsym == DSYM.arrayScopeSymbol ? cast(inout(ArrayScopeSymbol)) cast(void*) this : null; }
-    inout(Import)                      isImport()                      inout { return dsym == DSYM.import_ ? cast(inout(Import)) cast(void*) this : null; }
-    inout(EnumDeclaration)             isEnumDeclaration()             inout { return dsym == DSYM.enumDeclaration ? cast(inout(EnumDeclaration)) cast(void*) this : null; }
-    inout(SymbolDeclaration)           isSymbolDeclaration()           inout { return dsym == DSYM.symbolDeclaration ? cast(inout(SymbolDeclaration)) cast(void*) this : null; }
-    inout(AttribDeclaration)           isAttribDeclaration()           inout {
+    inout(ForwardingScopeDsymbol) isForwardingScopeDsymbol() inout {
+        return dsym == DSYM.forwardingScopeDsymbol ? cast(inout(ForwardingScopeDsymbol)) cast(void*) this : null;
+    }
+    inout(WithScopeSymbol) isWithScopeSymbol() inout {
+        return dsym == DSYM.withScopeSymbol ? cast(inout(WithScopeSymbol)) cast(void*) this : null;
+    }
+    inout(ArrayScopeSymbol) isArrayScopeSymbol() inout {
+        return dsym == DSYM.arrayScopeSymbol ? cast(inout(ArrayScopeSymbol)) cast(void*) this : null;
+    }
+    inout(Import) isImport() inout {
+        return dsym == DSYM.import_ ? cast(inout(Import)) cast(void*) this : null;
+    }
+    inout(EnumDeclaration) isEnumDeclaration() inout {
+        return dsym == DSYM.enumDeclaration ? cast(inout(EnumDeclaration)) cast(void*) this : null;
+    }
+    inout(SymbolDeclaration) isSymbolDeclaration() inout {
+        return dsym == DSYM.symbolDeclaration ? cast(inout(SymbolDeclaration)) cast(void*) this : null;
+    }
+    inout(AttribDeclaration) isAttribDeclaration() inout {
         switch (dsym)
         {
         case DSYM.attribDeclaration:
@@ -1113,15 +1204,33 @@ version (IN_LLVM)
             return null;
         }
     }
-    inout(AlignDeclaration)            isAlignDeclaration()            inout { return dsym == DSYM.alignDeclaration ? cast(inout(AlignDeclaration)) cast(void*) this : null; }
-    inout(AnonDeclaration)             isAnonDeclaration()             inout { return dsym == DSYM.anonDeclaration ? cast(inout(AnonDeclaration)) cast(void*) this : null; }
-    inout(CPPNamespaceDeclaration)     isCPPNamespaceDeclaration()     inout { return dsym == DSYM.cppNamespaceDeclaration ? cast(inout(CPPNamespaceDeclaration)) cast(void*) this : null; }
-    inout(VisibilityDeclaration)       isVisibilityDeclaration()       inout { return dsym == DSYM.visibilityDeclaration ? cast(inout(VisibilityDeclaration)) cast(void*) this : null; }
-    inout(OverloadSet)                 isOverloadSet()                 inout { return dsym == DSYM.overloadSet ? cast(inout(OverloadSet)) cast(void*) this : null; }
-    inout(MixinDeclaration)            isMixinDeclaration()            inout { return dsym == DSYM.mixinDeclaration ? cast(inout(MixinDeclaration)) cast(void*) this : null; }
-    inout(StaticAssert)                isStaticAssert()                inout { return dsym == DSYM.staticAssert ? cast(inout(StaticAssert)) cast(void*) this : null; }
-    inout(StaticIfDeclaration)         isStaticIfDeclaration()         inout { return dsym == DSYM.staticIfDeclaration ? cast(inout(StaticIfDeclaration)) cast(void*) this : null; }
-    inout(CAsmDeclaration)             isCAsmDeclaration()             inout { return dsym == DSYM.cAsmDeclaration ? cast(inout(CAsmDeclaration)) cast(void*) this : null; }
+    inout(AlignDeclaration) isAlignDeclaration() inout {
+        return dsym == DSYM.alignDeclaration ? cast(inout(AlignDeclaration)) cast(void*) this : null;
+    }
+    inout(AnonDeclaration) isAnonDeclaration() inout {
+        return dsym == DSYM.anonDeclaration ? cast(inout(AnonDeclaration)) cast(void*) this : null;
+    }
+    inout(CPPNamespaceDeclaration) isCPPNamespaceDeclaration() inout {
+        return dsym == DSYM.cppNamespaceDeclaration ? cast(inout(CPPNamespaceDeclaration)) cast(void*) this : null;
+    }
+    inout(VisibilityDeclaration) isVisibilityDeclaration() inout {
+        return dsym == DSYM.visibilityDeclaration ? cast(inout(VisibilityDeclaration)) cast(void*) this : null;
+    }
+    inout(OverloadSet) isOverloadSet() inout {
+        return dsym == DSYM.overloadSet ? cast(inout(OverloadSet)) cast(void*) this : null;
+    }
+    inout(MixinDeclaration) isMixinDeclaration() inout {
+        return dsym == DSYM.mixinDeclaration ? cast(inout(MixinDeclaration)) cast(void*) this : null;
+    }
+    inout(StaticAssert) isStaticAssert() inout {
+        return dsym == DSYM.staticAssert ? cast(inout(StaticAssert)) cast(void*) this : null;
+    }
+    inout(StaticIfDeclaration) isStaticIfDeclaration() inout {
+        return dsym == DSYM.staticIfDeclaration ? cast(inout(StaticIfDeclaration)) cast(void*) this : null;
+    }
+    inout(CAsmDeclaration) isCAsmDeclaration() inout {
+        return dsym == DSYM.cAsmDeclaration ? cast(inout(CAsmDeclaration)) cast(void*) this : null;
+    }
 }
 
 /**
@@ -1231,7 +1340,8 @@ public:
     bool isPackageAccessible(Package p, Visibility visibility, SearchOptFlags flags = SearchOpt.all) nothrow
     {
         if (p.tag < accessiblePackages.length && accessiblePackages[p.tag] ||
-            visibility.kind == Visibility.Kind.private_ && p.tag < privateAccessiblePackages.length && privateAccessiblePackages[p.tag])
+            visibility.kind == Visibility.Kind.private_ && p.tag < privateAccessiblePackages.length &&
+            privateAccessiblePackages[p.tag])
         {
             return true;
         }
@@ -1255,8 +1365,10 @@ public:
         version (none)
         {
             printf("ScopeDsymbol::multiplyDefined()\n");
-            printf("s1 = %p, '%s' kind = '%s', parent = %s\n", s1, s1.toChars(), s1.kind(), s1.parent ? s1.parent.toChars() : "");
-            printf("s2 = %p, '%s' kind = '%s', parent = %s\n", s2, s2.toChars(), s2.kind(), s2.parent ? s2.parent.toChars() : "");
+            printf("s1 = %p, '%s' kind = '%s', parent = %s\n", s1, s1.toChars(), s1.kind(),
+                    s1.parent ? s1.parent.toChars() : "");
+            printf("s2 = %p, '%s' kind = '%s', parent = %s\n", s2, s2.toChars(), s2.kind(),
+                    s2.parent ? s2.parent.toChars() : "");
         }
         if (loc.isValid())
         {
